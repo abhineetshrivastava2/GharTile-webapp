@@ -1,0 +1,125 @@
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #F4F4F5;
+  color: #0F0F12;
+}
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #D4D4D8; border-radius: 9999px; }
+.scrollbar-dark::-webkit-scrollbar-thumb { background: #3F3F46; }
+.nav-item.active {
+  background-color: #DC2626;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+}
+.nav-item.active i, .nav-item.active svg { color: #FFFFFF; }
+
+/* Loading skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #E4E4E7 25%, #F4F4F5 50%, #E4E4E7 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 0.75rem;
+}
+
+/* Drag & drop states */
+.drag-row { transition: background-color 120ms ease, opacity 120ms ease; }
+.drag-row.dragging { opacity: 0.45; background-color: #FEF2F2; }
+.drag-row.drag-over { box-shadow: inset 0 2px 0 0 #DC2626; background-color: #FEF2F2; }
+.dropzone-active {
+  border-color: #DC2626 !important;
+  background-color: #FEF2F2 !important;
+}
+
+/* Modal / Lightbox fade */
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.97) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop {
+  animation: fadeInScale 140ms ease-out;
+}
+
+/* Login screen animations */
+@keyframes loginCardIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes loginFieldIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes loginLogoIn {
+  0% { opacity: 0; transform: scale(0.7) rotate(-6deg); }
+  70% { opacity: 1; transform: scale(1.06) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes loginGlowDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -14px) scale(1.08); }
+}
+@keyframes loginShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+@keyframes loginExit {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.03); }
+}
+
+.login-card-anim {
+  animation: loginCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.login-logo-anim {
+  animation: loginLogoIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.login-stagger-1 { animation: loginFieldIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+.login-stagger-2 { animation: loginFieldIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both; }
+.login-stagger-3 { animation: loginFieldIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
+.login-stagger-4 { animation: loginFieldIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both; }
+.login-glow-anim { animation: loginGlowDrift 9s ease-in-out infinite; }
+.login-glow-anim-delay { animation: loginGlowDrift 11s ease-in-out infinite reverse; }
+.login-shake { animation: loginShake 0.38s ease-in-out; }
+.login-exit { animation: loginExit 0.32s ease-in forwards; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card-anim, .login-logo-anim,
+  .login-stagger-1, .login-stagger-2, .login-stagger-3, .login-stagger-4,
+  .login-glow-anim, .login-glow-anim-delay, .login-shake, .login-exit {
+    animation: none !important;
+  }
+}
+
+/* Comfortable mobile tap targets */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  #login-btn,
+  #sidebar-quick-quote-btn {
+    min-height: 40px;
+  }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #print-preview-area, #print-preview-area * { visibility: visible; }
+  #print-preview-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff;
+    padding: 16px;
+    box-shadow: none !important;
+  }
+  .no-print { display: none !important; }
+}

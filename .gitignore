@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Live SQLite database
+data/
+*.db
+*.db-journal
+
+# User-uploaded photos & logos (keep folder placeholder if added)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
